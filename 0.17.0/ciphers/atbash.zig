@@ -17,5 +17,6 @@ pub fn main() !void {
 const allocator = std.heap.page_allocator;
 const text : []u8 = try atbash("Hello", allocator);
 std.debug.print("{s}", .{text});
+defer allocator.free(text);
 
 }
