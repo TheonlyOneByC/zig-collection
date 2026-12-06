@@ -1,12 +1,12 @@
 const std = @import("std");
 
-fn rot13(text : []const u8, allocator : std.mem.Allocator) ![]u8 {
+fn rot(text : []const u8, allocator : std.mem.Allocator, shift : u8) ![]u8 {
  const b : []u8 = try allocator.alloc(u8, text.len);   
  for (0..text.len) | i | {
     const char = text[i];
     b[i] = switch(char) {
-        'A'...'Z' => 'A' + @as(u8, @intCast(@mod(char - 'A' + 13, 26))),
-        'a'...'z' =>  'a' + @as(u8,@intCast(@mod(char - 'a' + 13, 26))),
+        'A'...'Z' => 'A' + @as(u8, @intCast(@mod(char - 'A' + shift, 26))),
+        'a'...'z' =>  'a' + @as(u8,@intCast(@mod(char - 'a' + shift, 26))),
         else => char,
         
     };
@@ -18,7 +18,7 @@ pub fn main() !void {
 const allocator = std.heap.page_allocator;
 const s : []const u8 = "Hello";
 
-const r : []u8 = try rot13(s, allocator);
+const r : []u8 = try rot(s, allocator, 13);
 defer allocator.free(r);
 std.debug.print("{s}", .{r});
 
